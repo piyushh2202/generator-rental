@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Sign in · Generator Rental{% endblock %}
+{% block content %}
+<form id="login" class="card" method="post" action="{{ url_for('login') }}">
+  <h1>⚡ Generator Rental</h1>
+  <p class="sub">Sign in to continue</p>
+
+  <label for="email">Email</label>
+  <input id="email" name="email" type="email" autocomplete="username" required autofocus>
+  <div class="gap"></div>
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" autocomplete="current-password" required>
+
+  <div class="row" style="margin-top:12px"><button class="b" type="submit">Sign in</button></div>
+  {% if error %}<div class="msg bad">{{ error }}</div>{% endif %}
+</form>
+{% endblock %}

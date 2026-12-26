@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="top">
+  <div>
+    <h1>⚡ Generator Rental Manager</h1>
+    <p class="sub"><span id="st" class="pill">Loading…</span>
+      {{ email }} ({{ 'owner' if role == 'admin' else 'staff' }})</p>
+  </div>
+  <form method="post" action="{{ url_for('logout') }}"><button class="g" type="submit">Sign out</button></form>
+</div>
+
+<div class="tabs">
+  <button class="tab on" data-t="book">Bookings</button>
+  <button class="tab" data-t="pend">Pending money</button>
+  <button class="tab" data-t="gen">Generators</button>
+</div>
+
+<!-- ============ BOOKINGS ============ -->
+<section id="t-book">
+  <div class="card">
+    <b id="ftitle">New booking</b>
+    <div class="grid" style="margin-top:10px">
+      <div><label>Client name</label><input id="name" placeholder="Name" maxlength="100"></div>
+      <div><label>Phone (optional)</label><input id="phone" inputmode="tel" maxlength="30"></div>
+      <div><label>Date</label><input id="date" type="date"></div>
+      <div><label>Day</label><input id="day" readonly></div>
+      <div><label>Shift</label>
+        <select id="shift"><option>Morning</option><option>Evening</option><option>Full Day</option></select></div>
+      <div><label>Generator</label><select id="gen"></select></div>
+      <div><label>Rent (₹)</label><input id="rent" type="number" min="1"></div>
+      <div><label>Money received (₹)</label><input id="paid" type="number" min="0" value="0"></div>
+    </div>
+    <div id="avail"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="b" id="save">Save booking</button>
+      <button class="g" id="cancel" style="display:none">Cancel edit</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><span>Total bookings</span><b id="s1">0</b></div>
+    <div class="stat"><span>Total rent</span><b id="s2">₹0</b></div>
+    <div class="stat"><span>Received</span><b id="s3">₹0</b></div>
+    <div class="stat"><span>Pending</span><b id="s4" class="due">₹0</b></div>
+  </div>
+
+  <div class="card">
+    <div class="row" style="margin-bottom:10px">
+      <div style="flex:1;min-width:160px"><label>Search name</label><input id="q" placeholder="Search…"></div>
+      <div><label>Generator</label><select id="fg"></select></div>
+      <div><label>Month</label><input id="fm" type="month"></div>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Date</th><th>Day</th><th>Shift</th><th>Client</th><th>Generator</th><th>Rent</th><th>Paid</th><th>Left</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PENDING ============ -->
+<section id="t-pend" hidden>
+  <div class="stats"><div class="stat"><span>Total pending (all clients)</span><b id="gp" class="due">₹0</b></div></div>
+  <div class="card"><b>Pending by client</b>
+    <div class="scroll"><table style="min-width:380px">
+      <thead><tr><th>Client</th><th>Bookings pending</th><th>Total left</th></tr></thead>
+      <tbody id="byc"></tbody></table></div>
+  </div>
+  <div class="card"><b>Pending bookings</b>
+    <div class="scroll"><table>
+      <thead><tr><th>Client</th><th>Date</th><th>Generator</th><th>Rent</th><th>Left</th><th>Receive money</th></tr></thead>
+      <tbody id="pl"></tbody></table></div>
+  </div>
+</section>
+
+<!-- ============ GENERATORS ============ -->
+<section id="t-gen" hidden>
+  <div class="card"><b>Your generators</b>
+    <div id="glist" style="margin:10px 0"></div>
+    <div class="row">
+      <div><label>Add generator</label><input id="newg" placeholder="e.g. 15 kVA Kirloskar" maxlength="80"></div>
+      <button class="b" id="addg">Add</button>
+    </div>
+    <div id="bmsg"></div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>window.APP = { role: {{ role|tojson }} };</script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% endblock %}
